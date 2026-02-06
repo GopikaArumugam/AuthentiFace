@@ -1,0 +1,26 @@
+import cv2
+import mediapipe as mp
+print(mp)
+mp_face_detection = mp.solutions.face_detection
+face=mp_face_detection.FaceDetection(model_selection=0,min_detection_confidence=0.5)
+
+vid=cv2.VideoCapture(0)
+
+while True:
+    ret,frame=vid.read()
+    if not ret:
+        break
+    rgb_frame=cv2.cvtColor(frame,cv2.COLOR_BGR2RGB)
+    res=face.process(rgb_frame)
+    face_cnt=len(res.detections)
+    if face_cnt==0:
+        cv2.putText(frame,"No Face Detected",(50,50),cv2.FONT_HERSHEY_SIMPLEX,1,(0,0,255),2)
+    elif face_cnt==1:
+        cv2.putText(frame,"Single Face Detected",(50,50),cv2.FONT_HERSHEY_SIMPLEX,1,(0,255,0),2)
+    else:
+        cv2.putText(frame,"Multiple Faces Detected",(50,50),cv2.FONT_HERSHEY_SIMPLEX,1,(255,0,0),2)
+    cv2.imshow("Face Detection",frame)
+    if cv2.waitKey(1) & 0xFF==ord('q'):
+        break
+vid.release()
+cv2.destroyAllWindows()

@@ -1,0 +1,13 @@
+# Virtual environments
+envi/
+
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# OS
+Thumbs.db
